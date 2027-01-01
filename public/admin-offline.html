@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline · HATSUKI Admin</title>
+    <style>
+      body {
+        margin: 0; min-height: 100dvh; display: grid; place-items: center;
+        background: radial-gradient(800px 500px at 20% 0%, #2a1560, #05081a 60%);
+        color: #eef3ff; font-family: system-ui, -apple-system, sans-serif; padding: 24px; text-align: center;
+      }
+      .card { max-width: 380px; padding: 28px; border-radius: 22px; border: 1px solid rgba(140,170,255,.25); background: rgba(10,16,38,.8); }
+      h1 { font-size: 20px; margin: 0 0 10px; }
+      p { color: #8f9fc4; font-size: 14px; line-height: 1.6; margin: 0 0 18px; }
+      button { padding: 12px 20px; border-radius: 999px; border: 0; font-weight: 600; cursor: pointer;
+        background: linear-gradient(115deg, #22e1ff, #4f8bff 45%, #a472ff); color: #04101f; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>You are offline</h1>
+      <p>The HATSUKI dashboard needs an internet connection to load live orders and payment proofs. Reconnect and try again.</p>
+      <button onclick="location.reload()">Retry</button>
+    </div>
+  </body>
+</html>

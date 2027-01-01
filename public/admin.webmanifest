@@ -1,0 +1,23 @@
+{
+  "name": "HATSUKI Admin",
+  "short_name": "HATSUKI Admin",
+  "description": "Private dashboard for HATSUKI – Instant Codes: orders, payment verification, messages and reports.",
+  "id": "/admin",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05081a",
+  "theme_color": "#05081a",
+  "lang": "en-PH",
+  "icons": [
+    { "src": "/icons/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Payment verification", "url": "/admin/payments" },
+    { "name": "Orders", "url": "/admin/orders" },
+    { "name": "Messages", "url": "/admin/messages" }
+  ]
+}
