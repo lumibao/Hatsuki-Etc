@@ -1,11 +1,15 @@
 import { SettingsClient } from "@/components/admin/settings-client";
 import { getDashboardStats } from "@/lib/stats";
+import { getContent } from "@/lib/content";
 import { adminCount } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
   const stats = getDashboardStats();
+  const content = getContent();
+  const alertEmail = process.env.ADMIN_ALERT_EMAIL || content.support_email;
+  const emailConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD);
   return (
     <>
       <div className="admin-page-head">
@@ -42,7 +46,12 @@ export default async function SettingsPage() {
         </div>
       </div>
 
-      <SettingsClient dataDirLabel={process.env.HATSUKI_DATA_DIR || "./data"} />
+      <SettingsClient
+        dataDirLabel={process.env.HATSUKI_DATA_DIR || "./data"}
+        alertEmail={alertEmail}
+        supportEmail={content.support_email}
+        emailConfigured={emailConfigured}
+      />
     </>
   );
 }

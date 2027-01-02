@@ -20,7 +20,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   hero_title: "Robux delivered in minutes — not days.",
   hero_subtitle:
     "HATSUKI is a Philippine digital gaming store built for instant Roblox Robux delivery. Pay with GCash or Maya, get a tracked order reference, and receive your code as soon as payment is verified.",
-  support_email: "support@hatsuki.store",
+  support_email: "afkguy65@gmail.com",
   support_phone: "0917 000 0000",
   facebook_url: "https://facebook.com/hatsuki.store",
   messenger_url: "https://m.me/hatsuki.store",

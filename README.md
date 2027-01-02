@@ -18,16 +18,23 @@ Built with Next.js 15 (App Router), React 19, TypeScript and SQLite (Node's buil
 
 > The preview server is started with `npm run dev` inside this workspace. In your own hosting it becomes `https://your-domain.com`, `https://your-domain.com/demo`, `https://your-domain.com/admin`.
 
+### Email roles (as requested)
+
+| Role | Address | Where it lives |
+| --- | --- | --- |
+| Owner login (you, personal) | **jhonmarklumibao47@gmail.com** | database — used at `/admin/login` |
+| Support inbox (customers + all admin alerts + your cloud-services account) | **afkguy65@gmail.com** | `content.support_email` (editable in Admin → Website content) and `ADMIN_ALERT_EMAIL` in `.env.local` |
+
+Order, payment-proof, message, review, refund and problem-report alerts are addressed to `afkguy65@gmail.com`. Email delivery starts working the moment you add an SMTP relay (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`); until then every alert still arrives instantly in the dashboard notification centre.
+
 ### Administrator account created for you
 
-During verification a real owner account was created so the dashboard is usable immediately:
-
 ```
-Email:    owner@hatsuki.store
-Password: HatsukiOwner2027
+Login email: jhonmarklumibao47@gmail.com
+Password:    HatsukiOwner2027
 ```
 
-**Change this immediately** — Admin → Security → Change password (this also signs out every other device), then enable two-factor authentication on the same page.
+**Change the password immediately** — Admin → Security → Change password (this also signs out every other device), then enable two-factor authentication on the same page. The login email can be changed there too by recreating the owner account in a fresh deployment if you ever need a different one.
 
 There is also one **test order** in the database (`HTK-2027-5EHC5B`, customer “Maria Santos”, ₱650, 800 Robux) plus a test message, review and problem report, created while verifying the workflow end to end. Delete or ignore them before launch (Admin → Orders → open → Cancel → Delete).
 

@@ -10,7 +10,9 @@ Everything below is designed for one hand on an Android phone. All buttons are f
    - **Enable 2FA** → Generate QR code → scan with Google Authenticator → type the 6 digits → **Confirm & enable**.
    - Write the 8 recovery codes on paper. Each works once.
 4. Go to **Settings** → **Install now** (or Chrome ⋮ → *Add to Home screen*). The dashboard now opens full-screen like an app.
-5. Go to **Website content** and replace every placeholder: GCash/Maya account name + number, support email, mobile number, Messenger/Facebook links, hours.
+5. Go to **Website content** and replace every placeholder: GCash/Maya account name + number, mobile number, Messenger/Facebook links, hours.
+   - **Support address** is `afkguy65@gmail.com` (your store operations inbox — customers see it on the contact page, footer and announcement bar).
+   - **Owner login** is `jhonmarklumibao47@gmail.com` (your personal account for this dashboard). Change one without touching the other.
 
 ## 2. Daily workflow
 

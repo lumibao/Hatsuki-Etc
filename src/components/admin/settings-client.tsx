@@ -13,7 +13,17 @@ interface Backup {
   createdAt: number;
 }
 
-export function SettingsClient({ dataDirLabel }: { dataDirLabel: string }) {
+export function SettingsClient({
+  dataDirLabel,
+  alertEmail,
+  supportEmail,
+  emailConfigured,
+}: {
+  dataDirLabel: string;
+  alertEmail: string;
+  supportEmail: string;
+  emailConfigured: boolean;
+}) {
   const { push } = useToast();
   const { run, busy } = useAdminAction((message) => push(message, "success"));
   const [backups, setBackups] = useState<Backup[]>([]);
@@ -41,6 +51,38 @@ export function SettingsClient({ dataDirLabel }: { dataDirLabel: string }) {
 
   return (
     <div className="stack" style={{ gap: 14 }}>
+      <section className="admin-panel">
+        <div className="admin-panel__head">
+          <span className="admin-panel__title">Email roles</span>
+          <span className={`badge ${emailConfigured ? "badge--green" : "badge--amber"}`}>
+            {emailConfigured ? "SMTP connected" : "Dashboard alerts only"}
+          </span>
+        </div>
+        <div className="admin-panel__body" style={{ display: "grid", gap: 10 }}>
+          <div className="admin-row" style={{ padding: 0, border: 0 }}>
+            <div className="admin-row__main">
+              <div className="admin-row__title small">Alert inbox (orders, proofs, messages, refunds, reports)</div>
+              <div className="admin-row__meta"><span className="mono">{alertEmail}</span></div>
+            </div>
+          </div>
+          <div className="admin-row" style={{ padding: 0, border: 0 }}>
+            <div className="admin-row__main">
+              <div className="admin-row__title small">Customer-facing support address</div>
+              <div className="admin-row__meta"><span className="mono">{supportEmail}</span> · editable in Website content</div>
+            </div>
+          </div>
+          <p className="small muted">
+            {emailConfigured
+              ? "Alerts are emailed and also stored in the notification centre."
+              : "Alerts currently appear in the dashboard in real time only. Add SMTP_HOST / SMTP_USER / SMTP_PASSWORD to your environment to also receive them by email."}
+          </p>
+          <Link href="/admin/content" className="btn btn--ghost btn--sm" style={{ justifySelf: "start" }}>
+            Change support address
+          </Link>
+          <p className="tiny muted">Owner login: use your personal email at /admin/security to change the password, 2FA and devices.</p>
+        </div>
+      </section>
+
       <section className="admin-panel">
         <div className="admin-panel__head">
           <span className="admin-panel__title">Install on your phone (PWA)</span>
