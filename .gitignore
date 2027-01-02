@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+.env
+.env.local
+.env*.local
+
+# Runtime data: SQLite database, uploads, backups (never commit customer data)
+/data/
+/tmp/
+*.log
+npm-debug.log*
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
